@@ -25,14 +25,14 @@ DB="${2:-rucaro}"
 # 起動直後で MariaDB 初期化中の場合は TCP 接続可能になるまで待機（最大 60 秒）
 for _ in $(seq 1 60); do
   if docker compose -f "$COMPOSE_FILE" exec -T db \
-    mysqladmin ping --protocol=tcp -h 127.0.0.1 -uroot -proot --silent >/dev/null 2>&1; then
+    mariadb-admin ping --protocol=tcp -h 127.0.0.1 -uroot -proot --silent >/dev/null 2>&1; then
     break
   fi
   sleep 1
 done
 
 # 復元先 DB をクリーンに再作成し、rucaro ユーザーに権限付与
-docker compose -f "$COMPOSE_FILE" exec -T db mysql --protocol=tcp -h 127.0.0.1 -uroot -proot \
+docker compose -f "$COMPOSE_FILE" exec -T db mariadb --protocol=tcp -h 127.0.0.1 -uroot -proot \
   -e "DROP DATABASE IF EXISTS \`${DB}\`; CREATE DATABASE \`${DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON \`${DB}\`.* TO 'rucaro'@'%'; FLUSH PRIVILEGES;"
 
 echo "restoring ${FILE} -> ${DB} ..."
@@ -40,16 +40,16 @@ case "$FILE" in
   *.zip)
     unzip -p "$FILE" \
       | sed '/^CREATE DATABASE /d; /^USE /d' \
-      | docker compose -f "$COMPOSE_FILE" exec -T db mysql --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB"
+      | docker compose -f "$COMPOSE_FILE" exec -T db mariadb --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB"
     ;;
   *)
     sed '/^CREATE DATABASE /d; /^USE /d' "$FILE" \
-      | docker compose -f "$COMPOSE_FILE" exec -T db mysql --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB"
+      | docker compose -f "$COMPOSE_FILE" exec -T db mariadb --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB"
     ;;
 esac
 
 # 旧バージョン（1.48.00 未満）のバックアップ単体を復元した場合のスキーマ互換補完
-docker compose -f "$COMPOSE_FILE" exec -T db mysql --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB" <<'SQL'
+docker compose -f "$COMPOSE_FILE" exec -T db mariadb --protocol=tcp -h 127.0.0.1 -uroot -proot "$DB" <<'SQL'
 ALTER TABLE IF EXISTS accountingLogCalcJpn
   ADD COLUMN IF NOT EXISTS flagRateConsumptionTaxReduced INT UNSIGNED DEFAULT 0 AFTER numValue;
 

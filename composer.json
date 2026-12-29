@@ -1,5 +1,6 @@
 {
     "require": {
-        "smarty/smarty": "^5.7"
+        "php": "^8.6",
+        "smarty/smarty": "^5.9"
     }
 }

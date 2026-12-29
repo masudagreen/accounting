@@ -101,7 +101,7 @@ class Code_Else_Lib_Escape
 		$array = $this->self['obfuscate'];
 		$numAll = count($array);
 		for ($j = 0; $j < $numAll; $j++) {
-			$arr['data'] = mb_ereg_replace($array[$j]['before'], $array[$j]['after'], $arr['data']);
+			$arr['data'] = preg_replace('/' . $array[$j]['before'] . '/su', $array[$j]['after'], (string) $arr['data']);
 		}
 
 		return $arr['data'];

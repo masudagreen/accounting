@@ -78,7 +78,6 @@ class Code_Else_Config
 			'mb_http_output',
 			'mb_internal_encoding',
 			'mb_language',
-			'mb_regex_encoding',
 			'mb_substr',
 			'mcrypt_module_open',
 			'mcrypt_enc_get_key_size',

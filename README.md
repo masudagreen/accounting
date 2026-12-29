@@ -1,6 +1,6 @@
 # RUCARO Accounting (Docker 環境)
 
-RUCARO 会計をローカル Docker（PHP 8.2 / Apache + MariaDB 10 + phpMyAdmin）で運用するためのリポジトリです。
+RUCARO 会計をローカル Docker（PHP 8.6 / Apache + MariaDB 13 + phpMyAdmin）で運用するためのリポジトリです。
 
 DB コンテナはあえて Docker Volume による永続化を行わず、**起動時に最新の `.sql.zip` からリストアし、作業終了時に `.sql.zip` へバックアップして停止する**運用としています。
 

@@ -255,9 +255,9 @@ class Code_Else_Plugin_Accounting_Jpn_NotesFSOutput extends Code_Else_Plugin_Acc
 			array('before' => "\r\n", 'after' => "\n"),
 			array('before' => "\r",   'after' => "\n"),
 		);
-		$strComment = $arr['strComment'];
+		$strComment = (string) $arr['strComment'];
 		foreach ($array as $key => $value) {
-			$strComment = mb_ereg_replace($value['before'], $value['after'], $strComment);
+			$strComment = str_replace($value['before'], $value['after'], $strComment);
 		}
 
 		$num = 0;

@@ -555,16 +555,14 @@ class Code_Else_Core_Base_Init
 	 */
 	protected function _setSystem()
 	{
-
-		mb_regex_encoding(STR_ENCODING);
+		error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_WARNING);
+		ini_set('display_errors', 1);
 		mb_language("uni");
 		mb_internal_encoding("utf-8");
 		//mb_http_input("auto");
 		//mb_http_output("utf-8");
 		date_default_timezone_set('UTC');
 		ini_set('memory_limit', '128M');
-		error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_WARNING);
-		ini_set('display_errors', 1);
 	}
 
 
