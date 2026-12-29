@@ -1,0 +1,33 @@
+Thumbs.db
+.DS_Store
+.claude/
+
+# Ignore DB dump files while keeping db/ directory via .gitkeep
+db/*.sql
+db/*.sql.zip
+!db/.gitkeep
+
+# Ignore contents of these directories but keep them via .gitkeep
+back/dat/access/*
+!back/dat/access/.gitkeep
+
+back/tpl/templates_c/*
+!back/tpl/templates_c/.gitkeep
+
+back/tpl/configs/*
+!back/tpl/configs/.gitkeep
+
+back/tpl/cache/*
+!back/tpl/cache/.gitkeep
+
+back/dat/file/*
+!back/dat/file/.gitkeep
+
+back/dat/temp/*
+!back/dat/temp/.gitkeep
+
+back/dat/log/*
+!back/dat/log/.gitkeep
+
+back/dat/error/*
+!back/dat/error/.gitkeep
